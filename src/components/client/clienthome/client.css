@@ -1,0 +1,104 @@
+.search-filters{
+    display: flex;
+    gap: 10px;
+    justify-content: space-evenly;
+    padding: 5px;
+    position: relative;
+}
+.search-bar-container{
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 10px;
+    gap: 10px;
+    width: 50%;
+}
+.search-bar{
+    width: 100%;
+    border: 1px solid grey;
+    padding: 5px;
+    border-radius: 12px;
+}
+.filters{
+    position: absolute;
+    flex-direction: column;
+    right: 10em;
+    top: 55px;
+    background-color: rgb(224, 221, 221);
+    padding: 5px;
+    border-radius: 12px;
+}
+.filter-btn{
+    border: none;
+    padding: 5px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.chefs-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 250px));
+    gap: 40px;
+    margin: 20px;
+    justify-content: center;
+}
+  
+.chef-card{
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 2px 2px 5px grey;
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s, ease-in-out;
+    
+}   
+.chef-card:hover{
+    transform: scale(1.05);
+    box-shadow: 4px 4px 10px grey;
+}
+.chef-image{
+    position: relative;
+}
+.chef-image img{
+    object-fit: cover;
+}
+.chef-overlay{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(161, 159, 159, 0.6);
+    color: white;
+}
+.chef-info{
+  text-align: left;
+}
+.chef-info h4{
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0.5em;
+}
+.chef-info p{
+    font-size: 11px;
+    margin: 0 0.5em;
+}
+.chef-details{
+    text-align: right;
+}
+.chef-details h4{
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0.5em;
+}
+.chef-details p{
+    font-size: 11px;
+    margin: 0 0.5em;
+}
+.chef-description{
+    padding: 5px;
+    text-align: center;
+}
+.prof-btn{
+    width: 90%;
+    border: none;
+    margin: 0.5em 1em;
+}
