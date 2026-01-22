@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./client.css";
 import { FiFilter } from "react-icons/fi";
@@ -52,13 +52,13 @@ export default function Client() {
         </div>
 
         <div className="nav-links flex">
-          <a href="#" className="nav-link">
+          <a href="/chef" className="nav-link">
             Find Chefs
           </a>
-          <a href="#" className="nav-link">
+          <a href="/bookings" className="nav-link">
             My Bookings
           </a>
-          <a href="#" className="nav-link">
+          <a href="/analytics" className="nav-link">
             Analytics
           </a>
         </div>

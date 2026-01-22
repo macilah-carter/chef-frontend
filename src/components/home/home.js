@@ -16,13 +16,13 @@ export default function Home() {
           <h1 className="font-bold text-2xl">ChefConnect</h1>
         </div>
         <div className="nav-links flex">
-          <a href="#" className="nav-link">
+          <a href="/chef" className="nav-link">
             Find Chefs
           </a>
-          <a href="#" className="nav-link">
+          <a href="/how-it-works" className="nav-link">
             How It Works
           </a>
-          <a href="#" className="nav-link">
+          <a href="/about" className="nav-link">
             About
           </a>
         </div>
@@ -33,7 +33,12 @@ export default function Home() {
             Navigate('/login')
           }}
           >Login</button>
-          <button className="signup-btn bg-orange-500 text-white font-bold py-2 px-4 rounded">
+          <button 
+          className="signup-btn bg-orange-500 text-white font-bold py-2 px-4 rounded"
+          onClick={() => {
+            Navigate('/signup')
+          }}
+          >
             Sign Up
           </button>
         </div>
@@ -268,24 +273,24 @@ export default function Home() {
 
       <div className="inner">
         <h3 className="text-white font-semibold mb-2">For Clients</h3>
-        <a href="#" className="block hover:text-white">Find a Chef</a>
-        <a href="#" className="block hover:text-white">How It Works</a>
-        <a href="#" className="block hover:text-white">Pricing</a>
+        <a href="/chef" className="block hover:text-white">Find a Chef</a>
+        <a href="/how-it-works" className="block hover:text-white">How It Works</a>
+        <a href="/pricing" className="block hover:text-white">Pricing</a>
       </div>
 
       <div className="inner">
         <h3 className="text-white font-semibold mb-2">For Chefs</h3>
-        <a href="#" className="block hover:text-white">Join as a Chef</a>
-        <a href="#" className="block hover:text-white">Chef Resources</a>
-        <a href="#" className="block hover:text-white">Blog</a>
+        <a href="/join-as-chef" className="block hover:text-white">Join as a Chef</a>
+        <a href="/chef-resources" className="block hover:text-white">Chef Resources</a>
+        <a href="/blog" className="block hover:text-white">Blog</a>
       </div>
 
       <div className="inner">
         <h3 className="text-white font-semibold mb-2">Support</h3>
-        <a href="#" className="block hover:text-white">Help Center</a>
-        <a href="#" className="block hover:text-white">Contact Us</a>
-        <a href="#" className="block hover:text-white">Terms of Service</a>
-        <a href="#" className="block hover:text-white">Privacy Policy</a>
+        <a href="/help-center" className="block hover:text-white">Help Center</a>
+        <a href="/contact-us" className="block hover:text-white">Contact Us</a>
+        <a href="/terms-of-service" className="block hover:text-white">Terms of Service</a>
+        <a href="/privacy-policy" className="block hover:text-white">Privacy Policy</a>
       </div>
     </div>
 

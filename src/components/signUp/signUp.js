@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./signUp.css";
-import { LuCircleUser, LuCookingPot } from "react-icons/lu";
+import { LuCookingPot } from "react-icons/lu";
 import { MdAccessTimeFilled } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { PiChefHatFill } from "react-icons/pi";
@@ -13,7 +13,7 @@ import { registerUser } from "../../redux/slices/authSlice";
 
 export default function SignUp() {
   const dispatch = useDispatch();
-  const {loading, error} = useSelector((state) => state.auth);
+  const {loading} = useSelector((state) => state.auth);
     const [formData, setFormData] = useState({
         email: '',
         username: '',
@@ -46,13 +46,13 @@ export default function SignUp() {
             <span className="highlight text-orange-400">ChefConnect</span>
           </h1>
           <p className="text-xl mb-8">
-            Sign in to continue your culinary journey and connect with amazing
+            Sign up to start your culinary journey and connect with amazing
             chefs.
           </p>
           <img
             className="login-image"
             src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
-            alt="Login Image"
+            alt="Signup"
           />
           <div className="bottom-features">
             <div className="feature-item">
