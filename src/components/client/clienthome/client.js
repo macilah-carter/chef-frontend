@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./client.css";
 import { FiFilter } from "react-icons/fi";
 import chefs from "./chefs";
+import BookingModal from "../boking/bookingModal";
 
 export default function Client() {
   const Navigate = useNavigate();
   const [showFilters, setShowFilters] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-
+  const [selectedChef, setSelectedChef] = useState(null);
 
   // state for filters
   const [filters, setFilters] = useState({
@@ -29,13 +30,17 @@ export default function Client() {
     setShowFilters(!showFilters);
   };
 
-
   const filteredChefs = chefs.filter((chef) => {
-    const matchesSearchTerm = chef.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      chef.cuisine.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesSearchTerm =
+      chef.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      chef.cuisine.toLowerCase().includes(searchTerm.toLowerCase());
 
-    return matchesSearchTerm
-  })
+    return matchesSearchTerm;
+  });
+
+  // useEffect(() => {
+  //   console.log('selectedChef updated:', selectedChef);
+  // }, [selectedChef]);
 
   return (
     <div>
@@ -67,7 +72,6 @@ export default function Client() {
           </button>
         </div>
       </section>
-
       {/* Hero + Filters */}
       <section className="hero-section flex flex-col bg-gray-100 py-10">
         <h1 className="text-4xl font-bold mb-4">Find Your Perfect Chef</h1>
@@ -82,8 +86,9 @@ export default function Client() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <button
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="search-btn bg-orange-500 text-white font-bold py-2 px-4 rounded">
+              // onChange={(e) => setSearchTerm(e.target.value)}
+              className="search-btn bg-orange-500 text-white font-bold py-2 px-4 rounded"
+            >
               Search
             </button>
           </div>
@@ -133,41 +138,44 @@ export default function Client() {
         </div>
       </section>
       <section className="chefs-section">
-      {filteredChefs.length > 0 ? (
-        filteredChefs.map((chef) => (
-        
-          <div key={chef.id} className="chef-card">
-            <div className="chef-image">
-              <img
-                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2hlZnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
-                alt="Chef Mario Rossi"
-              />
-              <div className="chef-overlay">
-              <div className="chef-info">
-                <h4 className="chef-name ">{chef.name}</h4>
-                <p className="chef-cuisine">{chef.cuisine}</p>
+        {filteredChefs.length > 0 ? (
+          filteredChefs.map((chef) => (
+            <div key={chef.id} className="chef-card">
+              <div className="chef-image">
+                <img
+                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2hlZnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Chef Mario Rossi"
+                />
+                <div className="chef-overlay">
+                  <div className="chef-info">
+                    <h4 className="chef-name ">{chef.name}</h4>
+                    <p className="chef-cuisine">{chef.cuisine}</p>
+                  </div>
+
+                  <div className="chef-details">
+                    <h4 className="chef-rating text-amber-300">
+                      Rating: {chef.rating}
+                    </h4>
+                    <p className="chef-price"> {chef.price}</p>
+                  </div>
+                </div>
               </div>
-  
-              <div className="chef-details">
-                <h4 className="chef-rating text-amber-300">Rating: {chef.rating}</h4>
-                <p className="chef-price"> {chef.price}</p>
-              </div>
-              </div>
+              <p className="chef-description">{chef.description}</p>
+              <button
+                onClick={() => setSelectedChef(chef)}
+                className="prof-btn bg-orange-500 text-white font-bold py-2 px-4 rounded"
+              >
+                Book Now
+              </button>
             </div>
-            <p className="chef-description">
-              {chef.description}
-            </p>
-            <button className="prof-btn bg-orange-500 text-white font-bold py-2 px-4 rounded">
-              Book Now
-            </button>
-          </div>
-       
-        ))
-      ):(
-        <p className="no-results">No chefs found matching your criteria.</p>
-      )}
- </section>
-      
+          ))
+        ) : (
+          <p className="no-results">No chefs found matching your criteria.</p>
+        )}
+      </section>
+      {selectedChef && (
+      <BookingModal chef={selectedChef} onclose={() => setSelectedChef(null)} />)}
+
     </div>
   );
 }

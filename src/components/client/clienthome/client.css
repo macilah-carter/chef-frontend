@@ -26,6 +26,7 @@
     background-color: rgb(224, 221, 221);
     padding: 5px;
     border-radius: 12px;
+    z-index: 1;
 }
 .filter-btn{
     border: none;
